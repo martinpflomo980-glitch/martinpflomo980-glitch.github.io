@@ -3,730 +3,699 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Martin P. Flomo | Cybersecurity Student</title>
-    <meta name="description" content="Personal website of Martin P. Flomo, cybersecurity student at Starz University in Liberia.">
-    <meta name="author" content="Martin P. Flomo">
-    <meta name="theme-color" content="#07111f">
-    <meta property="og:title" content="Martin P. Flomo | Cybersecurity Student">
-    <meta property="og:description" content="Cybersecurity student, personal portfolio, skills, projects, and contact information.">
-    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#183d32">
+    <meta name="description" content="River of Life World Outreach Ministries member registration.">
+    <title>Member Registration | River of Life World Outreach Ministries</title>
     <style>
         :root {
-            color-scheme: dark;
-            --background: #07111f;
-            --surface: rgba(12, 30, 48, 0.92);
-            --text: #f7f7f2;
-            --muted: #b7c4d1;
-            --accent: #67d6ff;
-            --accent-dark: #063a57;
-            --gold: #f5c96a;
-            --line: rgba(185, 220, 242, 0.14);
+            color-scheme: light;
+            --forest: #183d32;
+            --forest-deep: #102c25;
+            --gold: #c69b52;
+            --gold-light: #ead9b5;
+            --ink: #25352e;
+            --muted: #68766e;
+            --paper: #fbfaf6;
+            --white: #fff;
+            --line: #e5e7df;
+            --soft-green: #f0f3ed;
+            --shadow: 0 24px 70px rgba(24, 61, 50, 0.1);
         }
 
         * {
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 24px;
+        }
+
         body {
-            min-height: 100vh;
+            min-width: 320px;
             margin: 0;
-            background: var(--background);
-            color: var(--text);
-            font-family: Inter, "Segoe UI", Arial, sans-serif;
-            overflow-x: hidden;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
         }
 
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            background:
-                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: linear-gradient(to bottom, black, transparent 82%);
+        a {
+            color: inherit;
         }
 
-        header {
-            width: min(1120px, calc(100% - 40px));
-            height: 88px;
-            margin: 0 auto;
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        .site-header {
+            position: relative;
+            z-index: 1;
             display: flex;
+            width: min(1180px, calc(100% - 48px));
+            min-height: 88px;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid var(--line);
+            margin: 0 auto;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
         }
 
         .brand {
-            color: var(--text);
-            font-size: 1.05rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            text-decoration: none;
-        }
-
-        .brand span {
-            color: var(--accent);
-        }
-
-        nav {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 28px;
-        }
-
-        nav a {
-            color: var(--muted);
-            font-size: 0.92rem;
+            gap: 12px;
+            color: var(--white);
             text-decoration: none;
-            transition: color 180ms ease;
         }
 
-        nav a:hover {
-            color: var(--text);
-        }
-
-        main {
-            width: min(1120px, calc(100% - 40px));
-            min-height: calc(100vh - 88px);
-            margin: 0 auto;
+        .brand-mark {
             display: grid;
-            grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-            align-items: center;
-            gap: clamp(48px, 8vw, 96px);
-            padding: 64px 0;
+            width: 42px;
+            height: 42px;
+            flex: 0 0 auto;
+            place-items: center;
+            border: 1px solid rgba(234, 217, 181, 0.55);
+            border-radius: 50%;
+            color: var(--gold-light);
         }
 
-        .hero-copy {
-            max-width: 760px;
+        .brand-mark svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .brand-name {
+            max-width: 230px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 0.98rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            line-height: 1.25;
+        }
+
+        .brand-name span {
+            display: block;
+            margin-top: 4px;
+            color: var(--gold-light);
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.17em;
+            text-transform: uppercase;
+        }
+
+        .header-link {
+            padding: 10px 0;
+            color: #f5f2e9;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .header-link:hover {
+            color: var(--gold-light);
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 82% 18%, rgba(198, 155, 82, 0.16), transparent 31%),
+                linear-gradient(125deg, var(--forest-deep), var(--forest) 64%, #244b3e);
+            color: var(--white);
+        }
+
+        .hero::after {
+            position: absolute;
+            top: -190px;
+            right: -80px;
+            width: 510px;
+            height: 510px;
+            border: 1px solid rgba(234, 217, 181, 0.12);
+            border-radius: 50%;
+            content: "";
+            box-shadow: 0 0 0 42px rgba(234, 217, 181, 0.025), 0 0 0 84px rgba(234, 217, 181, 0.02);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            width: min(1180px, calc(100% - 48px));
+            margin: 0 auto;
+            padding: clamp(72px, 10vw, 128px) 0 clamp(104px, 13vw, 164px);
         }
 
         .eyebrow {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin: 0 0 24px;
-            color: var(--accent);
-            font-size: 0.78rem;
+            gap: 11px;
+            margin: 0 0 22px;
+            color: var(--gold-light);
+            font-size: 0.72rem;
             font-weight: 800;
-            letter-spacing: 0.14em;
+            letter-spacing: 0.2em;
             text-transform: uppercase;
         }
 
         .eyebrow::before {
-            content: "";
-            width: 38px;
+            width: 30px;
             height: 1px;
-            background: var(--accent);
+            background: var(--gold);
+            content: "";
+        }
+
+        h1,
+        h2,
+        p {
+            margin-top: 0;
         }
 
         h1 {
-            margin: 0;
-            font-size: clamp(4.2rem, 10vw, 8.5rem);
-            line-height: 0.88;
-            letter-spacing: -0.075em;
+            max-width: 760px;
+            margin-bottom: 22px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(3rem, 8vw, 6.4rem);
+            font-weight: 400;
+            letter-spacing: -0.055em;
+            line-height: 0.99;
         }
 
         h1 span {
-            display: block;
-            color: transparent;
-            -webkit-text-stroke: 1.5px var(--text);
+            color: var(--gold-light);
+            font-style: italic;
         }
 
-        .intro {
-            max-width: 590px;
-            margin: 32px 0 0;
-            color: var(--muted);
-            font-size: clamp(1.05rem, 2vw, 1.3rem);
-            line-height: 1.65;
-        }
-
-        .actions {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            margin-top: 36px;
-        }
-
-        .primary,
-        .secondary {
-            display: inline-block;
-            min-height: 52px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 4px;
-            font-size: 0.92rem;
-            font-weight: 800;
-            text-decoration: none;
-            transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
-        }
-
-        .primary {
-            padding: 0 22px;
-            background: var(--accent);
-            color: #11140c;
-        }
-
-        .secondary {
-            padding: 0 8px;
-            color: var(--text);
-            border-bottom: 1px solid var(--line);
-        }
-
-        .primary:hover,
-        .secondary:hover {
-            transform: translateY(-2px);
-        }
-
-        a:focus-visible {
-            outline: 3px solid var(--accent);
-            outline-offset: 4px;
-        }
-
-        .portrait {
-            position: relative;
-            aspect-ratio: 4 / 5;
-            border: 1px solid var(--line);
-            border-radius: 160px 160px 12px 12px;
-            background: #171a20;
-            box-shadow: 40px 40px 0 -32px var(--accent);
-            overflow: hidden;
-        }
-
-        .portrait::before {
-            content: "M";
-            position: absolute;
-            inset: 12% 10% 0;
-            display: grid;
-            place-items: center;
-            color: rgba(255, 255, 255, 0.06);
-            font-size: clamp(12rem, 24vw, 20rem);
-            font-weight: 900;
-            line-height: 1;
-        }
-
-        .portrait img {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 30%;
-        }
-
-        .portrait-label {
-            position: absolute;
-            right: 18px;
-            bottom: 18px;
-            left: 18px;
-            z-index: 2;
-            display: flex;
-            justify-content: space-between;
-            padding: 14px 16px;
-            border: 1px solid var(--line);
-            border-radius: 6px;
-            background: rgba(9, 11, 16, 0.78);
-            backdrop-filter: blur(10px);
-            color: var(--muted);
-            font-size: 0.76rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .portrait-label strong {
-            color: var(--accent);
-        }
-
-        .details {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-            width: 100%;
-            margin-top: 28px;
-        }
-
-        .detail-card {
-            min-width: 0;
-            padding: 16px;
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            background: var(--surface);
-        }
-
-        .detail-card span {
-            display: block;
-            margin-bottom: 7px;
-            color: var(--gold);
-            font-size: 0.68rem;
-            font-weight: 800;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-
-        .detail-card strong,
-        .detail-card a {
-            color: var(--text);
-            font-size: 0.9rem;
-            line-height: 1.45;
-            overflow-wrap: anywhere;
-            text-decoration: none;
-        }
-
-        .detail-card a:hover {
-            color: var(--accent);
-        }
-
-        .about-section {
-            width: 100%;
-            padding: 96px max(20px, calc((100% - 1120px) / 2));
-            border-top: 1px solid var(--line);
-            background: rgba(5, 13, 24, 0.72);
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 0.65fr 1.35fr;
-            gap: clamp(40px, 8vw, 96px);
-            align-items: start;
-        }
-
-        .section-label {
-            margin: 0;
-            color: var(--accent);
-            font-size: 0.78rem;
-            font-weight: 800;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-        }
-
-        .section-title {
-            margin: 12px 0 0;
-            font-size: clamp(2.4rem, 6vw, 4.5rem);
-            line-height: 1;
-            letter-spacing: -0.055em;
-        }
-
-        .about-content > p {
-            max-width: 720px;
-            margin: 0 0 20px;
-            color: var(--muted);
-            font-size: clamp(1.05rem, 2vw, 1.18rem);
+        .hero-copy {
+            max-width: 570px;
+            margin-bottom: 32px;
+            color: rgba(255, 255, 255, 0.77);
+            font-size: clamp(1rem, 2vw, 1.12rem);
             line-height: 1.8;
         }
 
-        .strengths {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px 26px;
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 52px;
+            align-items: center;
+            justify-content: center;
             gap: 12px;
-            margin-top: 32px;
+            padding: 0 22px;
+            border: 1px solid var(--gold);
+            border-radius: 3px;
+            background: var(--gold);
+            color: var(--forest-deep);
+            font-size: 0.89rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: background 160ms ease, transform 160ms ease;
         }
 
-        .strength {
-            min-height: 118px;
-            padding: 20px;
-            border: 1px solid var(--line);
+        .button:hover {
+            transform: translateY(-2px);
+            background: #d7b574;
+        }
+
+        .button svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .hero-note {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.84rem;
+        }
+
+        .hero-note strong {
+            color: var(--gold-light);
+        }
+
+        .form-wrap {
+            position: relative;
+            z-index: 2;
+            width: min(920px, calc(100% - 40px));
+            margin: -58px auto 100px;
+        }
+
+        .form-card {
+            padding: clamp(26px, 5vw, 58px);
+            border: 1px solid rgba(24, 61, 50, 0.07);
             border-radius: 8px;
-            background: var(--surface);
+            background: var(--white);
+            box-shadow: var(--shadow);
         }
 
-        .strength strong {
+        .form-embed {
             display: block;
-            margin-bottom: 8px;
-            color: var(--text);
-        }
-
-        .strength span {
-            color: var(--muted);
-            font-size: 0.88rem;
-            line-height: 1.55;
-        }
-
-        .portfolio-section {
             width: 100%;
-            padding: 96px max(20px, calc((100% - 1120px) / 2));
+            height: 2800px;
+            border: 0;
+        }
+
+        .form-fallback {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.87rem;
+            text-align: center;
+        }
+
+        .form-intro {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 24px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .form-intro h2 {
+            margin: 5px 0 8px;
+            color: var(--forest-deep);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+            font-weight: 400;
+            letter-spacing: -0.035em;
+            line-height: 1.15;
+        }
+
+        .form-intro p:last-child {
+            max-width: 560px;
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .required-note {
+            flex: 0 0 auto;
+            padding-top: 14px;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .required-note span,
+        .required {
+            color: #a45b32;
+        }
+
+        .form-section {
+            padding: 31px 0 34px;
+            border-bottom: 1px solid var(--line);
         }
 
         .section-heading {
-            max-width: 680px;
-            margin-bottom: 42px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 22px;
         }
 
-        .section-heading p:last-child {
-            margin: 18px 0 0;
-            color: var(--muted);
-            line-height: 1.7;
-        }
-
-        .skill-grid,
-        .project-grid,
-        .service-grid {
+        .section-number {
             display: grid;
-            gap: 14px;
-        }
-
-        .skill-grid {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-
-        .project-grid,
-        .service-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        .skill,
-        .project,
-        .service {
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            background: var(--surface);
-        }
-
-        .skill {
-            padding: 18px;
-            text-align: center;
-            color: var(--text);
-            font-size: 0.92rem;
-            font-weight: 800;
-        }
-
-        .project,
-        .service {
-            padding: 24px;
-        }
-
-        .card-number {
-            color: var(--gold);
+            width: 34px;
+            height: 34px;
+            flex: 0 0 auto;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--soft-green);
+            color: var(--forest);
             font-size: 0.72rem;
             font-weight: 800;
-            letter-spacing: 0.12em;
         }
 
-        .project h3,
-        .service h3 {
-            margin: 18px 0 10px;
-            font-size: 1.15rem;
-        }
-
-        .project p,
-        .service p {
+        .section-heading h3 {
             margin: 0;
-            color: var(--muted);
+            color: var(--forest-deep);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.35rem;
+            font-weight: 400;
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px 22px;
+        }
+
+        .field {
+            min-width: 0;
+        }
+
+        .field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .field label,
+        .field-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--ink);
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            display: block;
+            width: 100%;
+            min-height: 49px;
+            padding: 12px 14px;
+            border: 1px solid #dfe3da;
+            border-radius: 3px;
+            background: #fff;
+            color: var(--ink);
+            font: inherit;
             font-size: 0.92rem;
+            transition: border-color 150ms ease, box-shadow 150ms ease;
+        }
+
+        .field textarea {
+            min-height: 116px;
+            resize: vertical;
+        }
+
+        .field input::placeholder,
+        .field textarea::placeholder {
+            color: #9aa49c;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--forest);
+            box-shadow: 0 0 0 3px rgba(24, 61, 50, 0.08);
+            outline: none;
+        }
+
+        .field-hint {
+            display: block;
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 0.78rem;
+            line-height: 1.5;
+        }
+
+        .choice-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .choice {
+            position: relative;
+            display: inline-flex;
+            min-height: 43px;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 14px;
+            border: 1px solid #dfe3da;
+            border-radius: 3px;
+            color: var(--ink);
+            cursor: pointer;
+            font-size: 0.87rem;
+            transition: border-color 150ms ease, background 150ms ease;
+        }
+
+        .choice:has(input:checked) {
+            border-color: var(--forest);
+            background: var(--soft-green);
+        }
+
+        .choice input {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: var(--forest);
+        }
+
+        .privacy-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin: 28px 0 20px;
+            padding: 17px 18px;
+            border-left: 3px solid var(--gold);
+            background: #fbf8f0;
+            color: #635b4c;
+            font-size: 0.84rem;
             line-height: 1.65;
         }
 
-        .project-tag {
-            display: inline-block;
-            margin-top: 18px;
-            color: var(--accent);
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+        .privacy-notice svg {
+            width: 19px;
+            height: 19px;
+            flex: 0 0 auto;
+            margin-top: 1px;
+            color: #9a783e;
         }
 
-        .contact-banner {
-            width: min(1120px, calc(100% - 40px));
-            margin: 32px auto 96px;
-            padding: clamp(28px, 6vw, 48px);
+        .privacy-notice strong {
+            color: #4a4337;
+        }
+
+        .honeypot {
+            position: absolute;
+            left: -10000px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        .turnstile-wrap {
+            margin-top: 20px;
+        }
+
+        .submit-row {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            background: linear-gradient(135deg, rgba(103, 214, 255, 0.12), rgba(245, 201, 106, 0.05));
+            gap: 18px 22px;
         }
 
-        .contact-banner h2 {
-            margin: 8px 0 0;
-            font-size: clamp(1.8rem, 5vw, 3rem);
-        }
-
-        .share-button {
+        .submit-button {
             border: 0;
             cursor: pointer;
-            white-space: nowrap;
+            font-family: inherit;
+        }
+
+        .submit-hint {
+            max-width: 400px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.79rem;
+            line-height: 1.5;
+        }
+
+        .form-status {
+            min-height: 0;
+            margin-top: 18px;
+            color: var(--forest);
+            font-size: 0.91rem;
+            font-weight: 700;
+        }
+
+        .form-status:empty {
+            display: none;
+        }
+
+        .closing-note {
+            margin: 30px 0 0;
+            color: var(--muted);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.08rem;
+            font-style: italic;
+            text-align: center;
         }
 
         footer {
-            width: min(1120px, calc(100% - 40px));
-            margin: 0 auto;
-            padding: 24px 0 36px;
-            display: flex;
-            justify-content: space-between;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-            font-size: 0.82rem;
+            padding: 25px 24px 32px;
+            background: var(--forest-deep);
+            color: rgba(255, 255, 255, 0.72);
+            text-align: center;
         }
 
-        @media (max-width: 780px) {
-            header {
-                height: 72px;
+        footer p {
+            margin: 0;
+            font-size: 0.8rem;
+        }
+
+        footer .footer-name {
+            margin-bottom: 5px;
+            color: var(--gold-light);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 680px) {
+            .site-header,
+            .hero-content {
+                width: min(100% - 36px, 1180px);
             }
 
-            nav {
-                display: none;
+            .site-header {
+                min-height: 76px;
             }
 
-            main {
-                min-height: calc(100vh - 72px);
-                grid-template-columns: 1fr;
-                padding: 48px 0 72px;
+            .brand-name {
+                max-width: 190px;
+                font-size: 0.85rem;
             }
 
-            .about-section {
-                padding-top: 72px;
-                padding-bottom: 72px;
+            .brand-mark {
+                width: 38px;
+                height: 38px;
             }
 
-            .about-grid,
-            .strengths {
-                grid-template-columns: 1fr;
+            .header-link {
+                font-size: 0.82rem;
             }
 
-            .skill-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+            .hero-content {
+                padding: 72px 0 104px;
             }
 
-            .project-grid,
-            .service-grid {
-                grid-template-columns: 1fr;
+            .hero::after {
+                top: -100px;
+                right: -260px;
             }
 
-            .portfolio-section {
-                padding-top: 72px;
-                padding-bottom: 72px;
-            }
-
-            .contact-banner,
-            footer {
+            .hero-actions {
                 align-items: flex-start;
                 flex-direction: column;
+                gap: 14px;
             }
 
-            h1 {
-                font-size: clamp(3.8rem, 18vw, 6rem);
+            .form-wrap {
+                width: calc(100% - 28px);
+                margin-top: -48px;
+                margin-bottom: 66px;
             }
 
-            .details {
+            .form-card {
+                padding: 24px 20px 28px;
+            }
+
+            .form-embed {
+                height: 3400px;
+            }
+
+            .form-intro {
+                flex-direction: column;
+                gap: 8px;
+                padding-bottom: 23px;
+            }
+
+            .required-note {
+                padding-top: 0;
+            }
+
+            .field-grid {
                 grid-template-columns: 1fr;
+                gap: 17px;
             }
 
-            .portrait {
-                width: min(420px, 88%);
-                justify-self: center;
+            .field.full-width {
+                grid-column: auto;
+            }
+
+            .form-section {
+                padding: 25px 0 27px;
+            }
+
+            .choice-list {
+                gap: 8px;
+            }
+
+            .choice {
+                padding: 8px 11px;
             }
         }
 
-        @media (prefers-reduced-motion: no-preference) {
-            .hero-copy {
-                animation: rise 700ms ease-out both;
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
             }
 
-            .portrait {
-                animation: rise 700ms 120ms ease-out both;
-            }
-
-            @keyframes rise {
-                from {
-                    opacity: 0;
-                    transform: translateY(18px);
-                }
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
             }
         }
     </style>
 </head>
 <body>
-    <header>
-        <a class="brand" href="#" aria-label="Martin P. Flomo home">MARTIN P. FLOMO<span>.</span></a>
-        <nav aria-label="Main navigation">
-            <a href="#about">About</a>
-            <a href="#education">Education</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#services">Services</a>
-            <a href="mailto:martinpflomo980@gmail.com">Email</a>
-            <a href="tel:+231777021757">Contact</a>
-        </nav>
-    </header>
+    <section class="hero" id="home">
+        <header class="site-header">
+            <a class="brand" href="#home" aria-label="River of Life World Outreach Ministries home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 3v18M6 9h12M5 21h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="brand-name">River of Life<span>World Outreach Ministries</span></span>
+            </a>
+            <a class="header-link" href="#registration">Member registration <span aria-hidden="true">↓</span></a>
+        </header>
 
-    <main>
-        <section class="hero-copy" id="home">
-            <p class="eyebrow">Cybersecurity student</p>
-            <h1>Hello<span>world.</span></h1>
-            <p class="intro">I’m Martin P. Flomo, a cybersecurity student at Starz University. I’m developing my skills in technology and working toward a career protecting systems and digital information.</p>
-            <div class="actions">
-                <a class="primary" href="tel:+231777021757">Call Martin</a>
-                <a class="secondary" href="mailto:martinpflomo980@gmail.com">Send an email</a>
+        <div class="hero-content">
+            <p class="eyebrow">Welcome to our church family</p>
+            <h1>Rooted in faith.<br><span>Growing together.</span></h1>
+            <p class="hero-copy">We are grateful you are part of the River of Life family. Please take a few minutes to introduce yourself and help us get to know you better.</p>
+            <div class="hero-actions">
+                <a class="button" href="#registration">
+                    Begin your registration
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <span class="hero-note"><strong>Every story belongs.</strong> Thank you for sharing yours.</span>
             </div>
-            <div class="details" id="education">
-                <div class="detail-card">
-                    <span>Education</span>
-                    <strong>Starz University</strong>
-                </div>
-                <div class="detail-card">
-                    <span>Field of study</span>
-                    <strong>Cybersecurity</strong>
-                </div>
-                <div class="detail-card">
-                    <span>Phone</span>
-                    <a href="tel:+231777021757">0777021757</a>
-                </div>
-                <div class="detail-card">
-                    <span>Email</span>
-                    <a href="mailto:martinpflomo980@gmail.com">martinpflomo980@gmail.com</a>
-                </div>
-            </div>
-        </section>
+        </div>
+    </section>
 
-        <aside class="portrait" aria-label="Portrait of Martin P. Flomo">
-            <img src="martin-p-flomo.jpeg" alt="Martin P. Flomo">
-            <div class="portrait-label">
-                <span>Starz University</span>
-                <strong>Cybersecurity</strong>
+    <main class="form-wrap" id="registration">
+        <div class="form-card">
+            <div class="form-intro">
+                <div>
+                    <p class="eyebrow" style="color: var(--gold); margin-bottom: 10px;">Get connected</p>
+                    <h2>Member registration</h2>
+                    <p>Share a little about yourself so our church family can welcome and support you.</p>
+                </div>
+                <p class="required-note"><span>*</span> Required fields</p>
             </div>
-        </aside>
+
+            <div class="privacy-notice" role="note">
+                <div><strong>Privacy reminder:</strong> This form is hosted by Google Forms. Responses are stored in a restricted spreadsheet accessible to the form owner. Do not share the response spreadsheet publicly.</div>
+            </div>
+            <iframe
+                class="form-embed"
+                title="River of Life member registration form"
+                src="https://docs.google.com/forms/d/e/1FAIpQLSd-KALe1XkiRXFEGmfUyso-HzxVyCPS4O2K5GQOkcgJmgKT0w/viewform?embedded=true"
+                loading="lazy"
+            ></iframe>
+            <p class="form-fallback">Having trouble loading the form? <a href="https://docs.google.com/forms/d/e/1FAIpQLSd-KALe1XkiRXFEGmfUyso-HzxVyCPS4O2K5GQOkcgJmgKT0w/viewform" target="_blank" rel="noopener noreferrer">Open registration in Google Forms</a>.</p>
+
+            <p class="closing-note">“We are many parts of one body, and we all belong to each other.”</p>
+        </div>
     </main>
 
-    <section class="about-section" id="about">
-        <div class="about-grid">
-            <div>
-                <p class="section-label">01 / About me</p>
-                <h2 class="section-title">Purpose, curiosity, and growth.</h2>
-            </div>
-            <div class="about-content">
-                <p>I’m Martin P. Flomo, a cybersecurity student at Starz University with a strong interest in protecting information, identifying risks, and understanding how technology works securely.</p>
-                <p>I am committed to developing practical technical skills, continuing to learn, and building a professional career in cybersecurity. I value discipline, responsibility, and thoughtful problem-solving.</p>
-                <div class="strengths">
-                    <div class="strength">
-                        <strong>Cybersecurity</strong>
-                        <span>Focused on digital security, system protection, and safe technology practices.</span>
-                    </div>
-                    <div class="strength">
-                        <strong>Continuous learning</strong>
-                        <span>Always developing new knowledge and improving technical understanding.</span>
-                    </div>
-                    <div class="strength">
-                        <strong>Professional mindset</strong>
-                        <span>Committed to reliability, integrity, and purposeful personal growth.</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="portfolio-section" id="skills">
-        <div class="section-heading">
-            <p class="section-label">02 / Technical skills</p>
-            <h2 class="section-title">Building a secure technology foundation.</h2>
-            <p>Core areas I am studying and developing through cybersecurity coursework and practical exploration.</p>
-        </div>
-        <div class="skill-grid">
-            <div class="skill">Network Security</div>
-            <div class="skill">Information Security</div>
-            <div class="skill">Threat Awareness</div>
-            <div class="skill">Linux Fundamentals</div>
-            <div class="skill">HTML &amp; CSS</div>
-            <div class="skill">Microsoft Office</div>
-            <div class="skill">Problem Solving</div>
-            <div class="skill">Online Safety</div>
-        </div>
-    </section>
-
-    <section class="portfolio-section" id="projects">
-        <div class="section-heading">
-            <p class="section-label">03 / Cybersecurity projects</p>
-            <h2 class="section-title">Learning through practical work.</h2>
-            <p>Academic and personal projects that demonstrate my growing technical skills and interests.</p>
-        </div>
-        <div class="project-grid">
-            <article class="project">
-                <span class="card-number">PROJECT 01</span>
-                <h3>Password Security Guide</h3>
-                <p>Created security guidance covering strong passwords, multi-factor authentication, phishing awareness, and safer account practices.</p>
-                <span class="project-tag">Security Awareness</span>
-            </article>
-            <article class="project">
-                <span class="card-number">PROJECT 02</span>
-                <h3>Personal Portfolio Website</h3>
-                <p>Designed and built a responsive personal website with accessible navigation, professional branding, and direct contact features.</p>
-                <span class="project-tag">Web Development</span>
-            </article>
-            <article class="project">
-                <span class="card-number">PROJECT 03</span>
-                <h3>Network Safety Checklist</h3>
-                <p>Developed a practical checklist for identifying weak passwords, unsafe public Wi-Fi behavior, and common security risks.</p>
-                <span class="project-tag">Network Safety</span>
-            </article>
-        </div>
-    </section>
-
-    <section class="portfolio-section" id="services">
-        <div class="section-heading">
-            <p class="section-label">04 / Services</p>
-            <h2 class="section-title">How I can contribute.</h2>
-            <p>I offer entry-level help and continued learning support in these areas while growing my professional cybersecurity experience.</p>
-        </div>
-        <div class="service-grid">
-            <article class="service">
-                <span class="card-number">SERVICE 01</span>
-                <h3>Cybersecurity Awareness</h3>
-                <p>Clear guidance on passwords, phishing, account security, and safe use of digital devices.</p>
-            </article>
-            <article class="service">
-                <span class="card-number">SERVICE 02</span>
-                <h3>Basic Technical Support</h3>
-                <p>Help with common computer, internet, browser, and software setup issues.</p>
-            </article>
-            <article class="service">
-                <span class="card-number">SERVICE 03</span>
-                <h3>Personal Website Design</h3>
-                <p>Simple, responsive websites that present your profile, education, services, and contact details professionally.</p>
-            </article>
-        </div>
-    </section>
-
-    <section class="contact-banner" aria-label="Contact Martin">
-        <div>
-            <p class="section-label">Let’s connect</p>
-            <h2>Have a project or opportunity?</h2>
-        </div>
-        <div class="actions">
-            <a class="primary" href="mailto:martinpflomo980@gmail.com">Send an email</a>
-            <button class="primary share-button" id="shareWebsite" type="button">Share website</button>
-        </div>
-    </section>
-
     <footer>
-        <span>&copy; <span id="year"></span> Martin P. Flomo</span>
-        <a class="brand" href="#home">Back to top <span>↑</span></a>
+        <p class="footer-name">River of Life World Outreach Ministries</p>
+        <p>A place to belong, grow, and serve together.</p>
     </footer>
 
-    <script>
-        document.getElementById("year").textContent = new Date().getFullYear();
-
-        document.getElementById("shareWebsite").addEventListener("click", async function () {
-            const shareData = {
-                title: "Martin P. Flomo",
-                text: "View my personal cybersecurity portfolio.",
-                url: window.location.href
-            };
-
-            if (navigator.share) {
-                await navigator.share(shareData);
-            } else if (navigator.clipboard) {
-                await navigator.clipboard.writeText(window.location.href);
-                this.textContent = "Link copied";
-            }
-        });
-    </script>
 </body>
 </html>
