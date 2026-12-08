@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martin P. Flomo | Cybersecurity Student</title>
+    <meta name="description" content="Personal website of Martin P. Flomo, cybersecurity student at Starz University in Liberia.">
+    <meta name="author" content="Martin P. Flomo">
+    <meta name="theme-color" content="#07111f">
+    <meta property="og:title" content="Martin P. Flomo | Cybersecurity Student">
+    <meta property="og:description" content="Cybersecurity student, personal portfolio, skills, projects, and contact information.">
+    <meta property="og:type" content="website">
+    <style>
+        :root {
+            color-scheme: dark;
+            --background: #07111f;
+            --surface: rgba(12, 30, 48, 0.92);
+            --text: #f7f7f2;
+            --muted: #b7c4d1;
+            --accent: #67d6ff;
+            --accent-dark: #063a57;
+            --gold: #f5c96a;
+            --line: rgba(185, 220, 242, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: linear-gradient(to bottom, black, transparent 82%);
+        }
+
+        header {
+            width: min(1120px, calc(100% - 40px));
+            height: 88px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .brand {
+            color: var(--text);
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav a {
+            color: var(--muted);
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: color 180ms ease;
+        }
+
+        nav a:hover {
+            color: var(--text);
+        }
+
+        main {
+            width: min(1120px, calc(100% - 40px));
+            min-height: calc(100vh - 88px);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+            align-items: center;
+            gap: clamp(48px, 8vw, 96px);
+            padding: 64px 0;
+        }
+
+        .hero-copy {
+            max-width: 760px;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 24px;
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 38px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(4.2rem, 10vw, 8.5rem);
+            line-height: 0.88;
+            letter-spacing: -0.075em;
+        }
+
+        h1 span {
+            display: block;
+            color: transparent;
+            -webkit-text-stroke: 1.5px var(--text);
+        }
+
+        .intro {
+            max-width: 590px;
+            margin: 32px 0 0;
+            color: var(--muted);
+            font-size: clamp(1.05rem, 2vw, 1.3rem);
+            line-height: 1.65;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-top: 36px;
+        }
+
+        .primary,
+        .secondary {
+            display: inline-block;
+            min-height: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+        }
+
+        .primary {
+            padding: 0 22px;
+            background: var(--accent);
+            color: #11140c;
+        }
+
+        .secondary {
+            padding: 0 8px;
+            color: var(--text);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .primary:hover,
+        .secondary:hover {
+            transform: translateY(-2px);
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        .portrait {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            border: 1px solid var(--line);
+            border-radius: 160px 160px 12px 12px;
+            background: #171a20;
+            box-shadow: 40px 40px 0 -32px var(--accent);
+            overflow: hidden;
+        }
+
+        .portrait::before {
+            content: "M";
+            position: absolute;
+            inset: 12% 10% 0;
+            display: grid;
+            place-items: center;
+            color: rgba(255, 255, 255, 0.06);
+            font-size: clamp(12rem, 24vw, 20rem);
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .portrait img {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+        }
+
+        .portrait-label {
+            position: absolute;
+            right: 18px;
+            bottom: 18px;
+            left: 18px;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: rgba(9, 11, 16, 0.78);
+            backdrop-filter: blur(10px);
+            color: var(--muted);
+            font-size: 0.76rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .portrait-label strong {
+            color: var(--accent);
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            width: 100%;
+            margin-top: 28px;
+        }
+
+        .detail-card {
+            min-width: 0;
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+        }
+
+        .detail-card span {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--gold);
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .detail-card strong,
+        .detail-card a {
+            color: var(--text);
+            font-size: 0.9rem;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+            text-decoration: none;
+        }
+
+        .detail-card a:hover {
+            color: var(--accent);
+        }
+
+        .about-section {
+            width: 100%;
+            padding: 96px max(20px, calc((100% - 1120px) / 2));
+            border-top: 1px solid var(--line);
+            background: rgba(5, 13, 24, 0.72);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.65fr 1.35fr;
+            gap: clamp(40px, 8vw, 96px);
+            align-items: start;
+        }
+
+        .section-label {
+            margin: 0;
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            margin: 12px 0 0;
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+            line-height: 1;
+            letter-spacing: -0.055em;
+        }
+
+        .about-content > p {
+            max-width: 720px;
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-size: clamp(1.05rem, 2vw, 1.18rem);
+            line-height: 1.8;
+        }
+
+        .strengths {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .strength {
+            min-height: 118px;
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+        }
+
+        .strength strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .strength span {
+            color: var(--muted);
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .portfolio-section {
+            width: 100%;
+            padding: 96px max(20px, calc((100% - 1120px) / 2));
+        }
+
+        .section-heading {
+            max-width: 680px;
+            margin-bottom: 42px;
+        }
+
+        .section-heading p:last-child {
+            margin: 18px 0 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .skill-grid,
+        .project-grid,
+        .service-grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        .skill-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .project-grid,
+        .service-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .skill,
+        .project,
+        .service {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--surface);
+        }
+
+        .skill {
+            padding: 18px;
+            text-align: center;
+            color: var(--text);
+            font-size: 0.92rem;
+            font-weight: 800;
+        }
+
+        .project,
+        .service {
+            padding: 24px;
+        }
+
+        .card-number {
+            color: var(--gold);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+        }
+
+        .project h3,
+        .service h3 {
+            margin: 18px 0 10px;
+            font-size: 1.15rem;
+        }
+
+        .project p,
+        .service p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+
+        .project-tag {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--accent);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .contact-banner {
+            width: min(1120px, calc(100% - 40px));
+            margin: 32px auto 96px;
+            padding: clamp(28px, 6vw, 48px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(103, 214, 255, 0.12), rgba(245, 201, 106, 0.05));
+        }
+
+        .contact-banner h2 {
+            margin: 8px 0 0;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+        }
+
+        .share-button {
+            border: 0;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        footer {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 24px 0 36px;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        @media (max-width: 780px) {
+            header {
+                height: 72px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            main {
+                min-height: calc(100vh - 72px);
+                grid-template-columns: 1fr;
+                padding: 48px 0 72px;
+            }
+
+            .about-section {
+                padding-top: 72px;
+                padding-bottom: 72px;
+            }
+
+            .about-grid,
+            .strengths {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .project-grid,
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-section {
+                padding-top: 72px;
+                padding-bottom: 72px;
+            }
+
+            .contact-banner,
+            footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: clamp(3.8rem, 18vw, 6rem);
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .portrait {
+                width: min(420px, 88%);
+                justify-self: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .hero-copy {
+                animation: rise 700ms ease-out both;
+            }
+
+            .portrait {
+                animation: rise 700ms 120ms ease-out both;
+            }
+
+            @keyframes rise {
+                from {
+                    opacity: 0;
+                    transform: translateY(18px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="brand" href="#" aria-label="Martin P. Flomo home">MARTIN P. FLOMO<span>.</span></a>
+        <nav aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#services">Services</a>
+            <a href="mailto:martinpflomo980@gmail.com">Email</a>
+            <a href="tel:+231777021757">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-copy" id="home">
+            <p class="eyebrow">Cybersecurity student</p>
+            <h1>Hello<span>world.</span></h1>
+            <p class="intro">I’m Martin P. Flomo, a cybersecurity student at Starz University. I’m developing my skills in technology and working toward a career protecting systems and digital information.</p>
+            <div class="actions">
+                <a class="primary" href="tel:+231777021757">Call Martin</a>
+                <a class="secondary" href="mailto:martinpflomo980@gmail.com">Send an email</a>
+            </div>
+            <div class="details" id="education">
+                <div class="detail-card">
+                    <span>Education</span>
+                    <strong>Starz University</strong>
+                </div>
+                <div class="detail-card">
+                    <span>Field of study</span>
+                    <strong>Cybersecurity</strong>
+                </div>
+                <div class="detail-card">
+                    <span>Phone</span>
+                    <a href="tel:+231777021757">0777021757</a>
+                </div>
+                <div class="detail-card">
+                    <span>Email</span>
+                    <a href="mailto:martinpflomo980@gmail.com">martinpflomo980@gmail.com</a>
+                </div>
+            </div>
+        </section>
+
+        <aside class="portrait" aria-label="Portrait of Martin P. Flomo">
+            <img src="martin-p-flomo.jpeg" alt="Martin P. Flomo">
+            <div class="portrait-label">
+                <span>Starz University</span>
+                <strong>Cybersecurity</strong>
+            </div>
+        </aside>
+    </main>
+
+    <section class="about-section" id="about">
+        <div class="about-grid">
+            <div>
+                <p class="section-label">01 / About me</p>
+                <h2 class="section-title">Purpose, curiosity, and growth.</h2>
+            </div>
+            <div class="about-content">
+                <p>I’m Martin P. Flomo, a cybersecurity student at Starz University with a strong interest in protecting information, identifying risks, and understanding how technology works securely.</p>
+                <p>I am committed to developing practical technical skills, continuing to learn, and building a professional career in cybersecurity. I value discipline, responsibility, and thoughtful problem-solving.</p>
+                <div class="strengths">
+                    <div class="strength">
+                        <strong>Cybersecurity</strong>
+                        <span>Focused on digital security, system protection, and safe technology practices.</span>
+                    </div>
+                    <div class="strength">
+                        <strong>Continuous learning</strong>
+                        <span>Always developing new knowledge and improving technical understanding.</span>
+                    </div>
+                    <div class="strength">
+                        <strong>Professional mindset</strong>
+                        <span>Committed to reliability, integrity, and purposeful personal growth.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio-section" id="skills">
+        <div class="section-heading">
+            <p class="section-label">02 / Technical skills</p>
+            <h2 class="section-title">Building a secure technology foundation.</h2>
+            <p>Core areas I am studying and developing through cybersecurity coursework and practical exploration.</p>
+        </div>
+        <div class="skill-grid">
+            <div class="skill">Network Security</div>
+            <div class="skill">Information Security</div>
+            <div class="skill">Threat Awareness</div>
+            <div class="skill">Linux Fundamentals</div>
+            <div class="skill">HTML &amp; CSS</div>
+            <div class="skill">Microsoft Office</div>
+            <div class="skill">Problem Solving</div>
+            <div class="skill">Online Safety</div>
+        </div>
+    </section>
+
+    <section class="portfolio-section" id="projects">
+        <div class="section-heading">
+            <p class="section-label">03 / Cybersecurity projects</p>
+            <h2 class="section-title">Learning through practical work.</h2>
+            <p>Academic and personal projects that demonstrate my growing technical skills and interests.</p>
+        </div>
+        <div class="project-grid">
+            <article class="project">
+                <span class="card-number">PROJECT 01</span>
+                <h3>Password Security Guide</h3>
+                <p>Created security guidance covering strong passwords, multi-factor authentication, phishing awareness, and safer account practices.</p>
+                <span class="project-tag">Security Awareness</span>
+            </article>
+            <article class="project">
+                <span class="card-number">PROJECT 02</span>
+                <h3>Personal Portfolio Website</h3>
+                <p>Designed and built a responsive personal website with accessible navigation, professional branding, and direct contact features.</p>
+                <span class="project-tag">Web Development</span>
+            </article>
+            <article class="project">
+                <span class="card-number">PROJECT 03</span>
+                <h3>Network Safety Checklist</h3>
+                <p>Developed a practical checklist for identifying weak passwords, unsafe public Wi-Fi behavior, and common security risks.</p>
+                <span class="project-tag">Network Safety</span>
+            </article>
+        </div>
+    </section>
+
+    <section class="portfolio-section" id="services">
+        <div class="section-heading">
+            <p class="section-label">04 / Services</p>
+            <h2 class="section-title">How I can contribute.</h2>
+            <p>I offer entry-level help and continued learning support in these areas while growing my professional cybersecurity experience.</p>
+        </div>
+        <div class="service-grid">
+            <article class="service">
+                <span class="card-number">SERVICE 01</span>
+                <h3>Cybersecurity Awareness</h3>
+                <p>Clear guidance on passwords, phishing, account security, and safe use of digital devices.</p>
+            </article>
+            <article class="service">
+                <span class="card-number">SERVICE 02</span>
+                <h3>Basic Technical Support</h3>
+                <p>Help with common computer, internet, browser, and software setup issues.</p>
+            </article>
+            <article class="service">
+                <span class="card-number">SERVICE 03</span>
+                <h3>Personal Website Design</h3>
+                <p>Simple, responsive websites that present your profile, education, services, and contact details professionally.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="contact-banner" aria-label="Contact Martin">
+        <div>
+            <p class="section-label">Let’s connect</p>
+            <h2>Have a project or opportunity?</h2>
+        </div>
+        <div class="actions">
+            <a class="primary" href="mailto:martinpflomo980@gmail.com">Send an email</a>
+            <button class="primary share-button" id="shareWebsite" type="button">Share website</button>
+        </div>
+    </section>
+
+    <footer>
+        <span>&copy; <span id="year"></span> Martin P. Flomo</span>
+        <a class="brand" href="#home">Back to top <span>↑</span></a>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        document.getElementById("shareWebsite").addEventListener("click", async function () {
+            const shareData = {
+                title: "Martin P. Flomo",
+                text: "View my personal cybersecurity portfolio.",
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                await navigator.share(shareData);
+            } else if (navigator.clipboard) {
+                await navigator.clipboard.writeText(window.location.href);
+                this.textContent = "Link copied";
+            }
+        });
+    </script>
+</body>
+</html>
